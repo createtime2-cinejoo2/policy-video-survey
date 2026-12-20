@@ -149,6 +149,7 @@
     border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; cursor: pointer;
   }
   .opt:active { transform: scale(.985); }
+  .opt:disabled { cursor: default; }
   .opt.selected { background: var(--key); color: var(--on-key); }
   .opt-head { font-size: 15px; font-weight: 700; line-height: 1.4; }
   .opt-desc { font-size: 13px; opacity: .8; line-height: 1.45; margin-top: 2px; }
@@ -186,8 +187,8 @@
   .mini-chip { appearance: none; border: 0; min-height: 38px; padding: 0 12px; border-radius: 99px; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .mini-chip.on { background: var(--key); color: var(--on-key); }
   .note-line { font-size: 12.5px; color: var(--quiet); line-height: 1.45; margin-top: 6px; }
-  details.memo-box { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
-  details.memo-box summary { font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  details.memo-box { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 12px; }
+  details.memo-box summary { font-size: 13px; font-weight: 700; color: var(--quiet); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
   details.memo-box summary::after { content: '＋'; color: var(--quiet); font-weight: 600; }
   details.memo-box[open] summary::after { content: '－'; }
   .status-box { margin-top: 12px; padding: 13px; border-radius: 12px; background: var(--amber-fill); font-size: 13.5px; line-height: 1.5; }
@@ -260,10 +261,10 @@
     </div>
     <div class="track"><div class="track-fill" id="progressBar"></div></div>
     <div class="name-row">
-      <label for="coderId">응답자 코드</label>
-      <input id="coderId" class="field" type="text" autocomplete="off" placeholder="연구자에게 받은 코드 (예: C01)">
+      <label for="coderId">영문 이니셜</label>
+      <input id="coderId" class="field" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="예: KJH · 중복 시 KJH2">
     </div>
-    <div class="sub-line">입력한 코드는 응답을 구분하는 데만 쓰입니다. 이름은 적지 않습니다.</div>
+    <div class="sub-line">이름 대신 영문 이니셜을 적어 주세요 (영문·숫자 1~8자, 자동 대문자). 같은 이니셜이 있으면 숫자를 하나 붙입니다 (예: KJH, 같은 이니셜이 있으면 KJH2). 입력한 이니셜은 응답을 구분하는 데만 쓰입니다.</div>
   </div>
 
   <div class="card">
@@ -306,7 +307,8 @@
       <li>다른 작품·방송 형식·노래·옛이야기·유행어처럼 <b>출처를 댈 수 있는 것</b>을 가져온 경우만 '빌려 왔다'입니다.</li>
       <li>두 가지가 겹쳐 보이면 등장 횟수보다 <b>영상 전체에서 하는 역할</b>로 하나를 고릅니다.</li>
       <li>확신이 낮은 문항은 '긴가민가하다'를 고르고 그 까닭을 적습니다. 영상 밖의 이야기를 빌려 왔는지 확실하지 않으면 '빌려 오지 않았다' 쪽으로 둡니다.</li>
-      <li>문항을 비워 두지 마세요. 다만 '소리' 문항과 '메모'는 선택입니다.</li>
+      <li>확신이 낮은 문항의 까닭은 '긴가민가하다'를 고르면 아래 선택지에서 고릅니다.</li>
+      <li>문항을 비워 두지 마세요. 맨 끝 '판단 점검' 세 문항(판단 규칙·소리 영향·정책 밖 이야기의 역할)도 빠짐없이 골라 주세요. 다만 '소리' 문항과 '기타 의견'은 선택입니다.</li>
     </ul>
     <button class="btn btn-key" id="guideCloseBtn" type="button" style="width:100%;">닫기</button>
   </div>
@@ -343,14 +345,15 @@
 
 <script>
 /* ============================================================
-   KCA 독립 코딩 응답지 v10.0 (2026-12-19)
+   KCA 독립 코딩 응답지 v10.1 (2026-12-20)
+   - v10.1: 입력 칸을 '영문 이니셜'로 바꾸고, 끝에 판단 점검 3문항(rule_clarity·audio_impact·ext_link_role) 추가
    - 문항 문구는 전문용어 없이, CSV에는 연구 코드로 매핑
    - 제목·비율·연구자 판정·관여 정보는 HTML에 넣지 않음
    - 회차(ROUND)별 localStorage 키 분리
    ============================================================ */
 const VIDEOS = [{"num": 1, "id": "N01", "url": "https://youtu.be/Yqu5y7zetuA", "len": 38}, {"num": 2, "id": "N02", "url": "https://www.youtube.com/shorts/NXQcB7ofVHU?feature=share", "len": 30}, {"num": 3, "id": "N03", "url": "https://youtu.be/8QNaKsKfo3I", "len": 134}, {"num": 4, "id": "N04", "url": "https://youtu.be/oEw61Lcq3fk", "len": 211}, {"num": 5, "id": "N05", "url": "https://www.youtube.com/shorts/WgBKnoxwHbE?feature=share", "len": 82}, {"num": 6, "id": "N06", "url": "https://youtu.be/Wz48ZIHrBYs", "len": 90}, {"num": 7, "id": "N07", "url": "https://youtu.be/Lflp5BtZFzA", "len": 119}, {"num": 8, "id": "N08", "url": "https://www.youtube.com/watch?v=4KuyjyadcpQ", "len": 71}, {"num": 9, "id": "N09", "url": "https://youtu.be/O12gtE2gaSo", "len": 61}, {"num": 10, "id": "N10", "url": "https://youtu.be/EP4gELniwyI", "len": 118}, {"num": 11, "id": "N11", "url": "https://youtu.be/UDqFzJQMND0", "len": 59}, {"num": 12, "id": "N12", "url": "https://youtu.be/KBzMs2RK24g", "len": 53}, {"num": 13, "id": "N13", "url": "https://youtu.be/AVfCdFcuS40", "len": 81}, {"num": 14, "id": "N14", "url": "https://youtu.be/dnfF4YJH5eo", "len": 30}, {"num": 15, "id": "N15", "url": "https://youtu.be/rN1tqD8TNDI", "len": 100}, {"num": 16, "id": "N16", "url": "https://youtu.be/RWuwRJRIXe8", "len": 523}, {"num": 17, "id": "N17", "url": "https://youtu.be/wbolFGK-vfc", "len": 129}, {"num": 18, "id": "N18", "url": "https://youtu.be/Vb5KdgUIXfo", "len": 56}, {"num": 19, "id": "N19", "url": "https://www.youtube.com/shorts/l624eBpL0uo?feature=share", "len": 147}, {"num": 20, "id": "N20", "url": "https://youtu.be/QEQDMQprjdQ", "len": 121}, {"num": 21, "id": "N21", "url": "https://youtu.be/fyZpX4IpPkE", "len": 25}, {"num": 22, "id": "N22", "url": "https://youtu.be/SGMPDNjhhHo", "len": 1612}, {"num": 23, "id": "N23", "url": "https://youtu.be/k5DKGpOHF8I", "len": 30}, {"num": 24, "id": "N24", "url": "https://www.youtube.com/watch?v=denY4_vZVt4", "len": 154}, {"num": 25, "id": "N25", "url": "https://youtu.be/z5MsL5biUlg", "len": 136}, {"num": 26, "id": "N26", "url": "https://www.youtube.com/watch?v=m0r5Mi5g_Is", "len": 68}, {"num": 27, "id": "N27", "url": "https://youtu.be/o5O3bMgT0Pw", "len": 532}, {"num": 28, "id": "N28", "url": "https://youtu.be/JS0JTxOSxWU", "len": 45}, {"num": 29, "id": "N29", "url": "https://youtu.be/NSWHqWXfn0U", "len": 61}, {"num": 30, "id": "N30", "url": "https://youtu.be/cJD34QZr-dM", "len": 82}];
 
-const FORM_VERSION = 'v10.0';
+const FORM_VERSION = 'v10.1';
 const CODEBOOK_VERSION = 'v9';
 const ROUND = 1;
 const KEY = 'kca_v10_r' + ROUND + '_';
@@ -456,8 +459,28 @@ const LOW_REASON_OPTS = [
   '소리나 자막이 불분명하다'
 ];
 
+const RULE_CLARITY_OPTS = [
+  { code: '1', label: '매우 분명함' },
+  { code: '2', label: '대체로 분명함' },
+  { code: '3', label: '조금 애매함' },
+  { code: '4', label: '판단하기 어려움' }
+];
+
+const AUDIO_IMPACT_OPTS = [
+  { code: '1', label: '거의 영향 없음' },
+  { code: '2', label: '분위기를 보조함' },
+  { code: '3', label: '소리 때문에 판단이 달라짐' }
+];
+
+const EXT_ROLE_OPTS = [
+  { code: '1', label: '단순 분위기·재미용' },
+  { code: '2', label: '부분적으로 연결됨' },
+  { code: '3', label: '정책 이해의 핵심 틀' }
+];
+const EXT_ROLE_NONE = { code: '0', label: '해당 없음(D0)' };
+
 const CSV_COLS = [
-  ['coder_id', '응답자 코드'],
+  ['coder_id', '응답자 이니셜'],
   ['form_version', '응답지 버전'],
   ['codebook_version', '코드북 버전'],
   ['round', '회차'],
@@ -495,7 +518,10 @@ const CSV_COLS = [
   ['audio_sfx', '효과음(1/0)'],
   ['audio_none', '두드러진 소리 없음(1/0)'],
   ['lowReason', '확신 낮음 사유'],
-  ['memo', '메모'],
+  ['memo', '기타 의견'],
+  ['rule_clarity', '판단 규칙 분명도(1~4)'],
+  ['audio_impact', '소리 영향(1~3)'],
+  ['ext_link_role', '정책 밖 이야기 역할(0~3)'],
   ['t_open', '영상 열기 시각'],
   ['t_start', '첫 응답 시각'],
   ['t_done', '완료 시각'],
@@ -529,6 +555,7 @@ function blankItem() {
     sf: { hook: null, caption: null, cut: null, loop: null },
     audio: { speech: false, tone: false, bgm: false, sfx: false, none: false },
     lowReason: '', memo: '',
+    ruleClarity: '', audioImpact: '', extLinkRole: '',
     watchFull: false, noLookup: false,
     status: '', statusNote: '',
     tOpen: '', tStart: '', tDone: '', revise: 0,
@@ -544,6 +571,7 @@ function mergeItem(o) {
   if (!b.audio || typeof b.audio !== 'object') b.audio = { speech: false, tone: false, bgm: false, sfx: false, none: false };
   if (!Array.isArray(b.dPos)) b.dPos = [];
   if (!b.audit || typeof b.audit !== 'object') b.audit = {};
+  if (b.gate === 'N' || b.gate === 'U') b.extLinkRole = '0';
   /* 이전 버전의 자유 서술 필드(evTime·evText·lowNote)는 임의 변환하지 않고 저장소에 그대로 둔 채 무시한다 */
   ['evTime', 'evText', 'lowNote'].forEach(function (k) {
     if (Object.prototype.hasOwnProperty.call(o, k) && o[k] !== undefined) b[k] = o[k];
@@ -561,8 +589,11 @@ function readItem(id) {
 function writeItem(id, it) {
   try { localStorage.setItem(ITEM_PREFIX + id, JSON.stringify(it)); } catch (e) {}
 }
+function normalizeCoder(raw) {
+  return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+}
 function readCoder() {
-  try { return localStorage.getItem(STORE_CODER) || ''; } catch (e) { return ''; }
+  try { return normalizeCoder(localStorage.getItem(STORE_CODER) || ''); } catch (e) { return ''; }
 }
 function writeCoder(v) {
   try { localStorage.setItem(STORE_CODER, v); } catch (e) {}
@@ -575,7 +606,7 @@ function writeSavedOrder(coder) {
   try { localStorage.setItem(STORE_ORDER, JSON.stringify({ coder: coder, order: ORDER })); } catch (e) {}
 }
 
-/* ---------- 제시 순서(코더 코드 시드) ---------- */
+/* ---------- 제시 순서(영문 이니셜 시드) ---------- */
 function hashStr(s) {
   var h = 2166136261 >>> 0;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -613,6 +644,11 @@ function currentVideo() { return VIDEO_BY_ID[ORDER[currentPos]]; }
 
 /* ---------- 완료 판정 ---------- */
 function anyLowConf(it) { return it.dConf === 'L' || it.gConf === 'L' || it.fConf === 'L'; }
+function extRoleOf(it) {
+  if (it.gate === 'N' || it.gate === 'U') return '0';
+  if (it.gate === 'Y' && (it.dCode === 'D1' || it.dCode === 'D2' || it.dCode === 'D3')) return it.extLinkRole || '';
+  return '';
+}
 function isComplete(it, coder) {
   if (!coder) return false;
   if (it.status === 'NOPLAY') return true;
@@ -632,6 +668,8 @@ function isComplete(it, coder) {
   if (it.sf.hook === null || it.sf.caption === null || it.sf.cut === null || it.sf.loop === null) return false;
   if (!it.f || !it.fConf) return false;
   if (anyLowConf(it) && !String(it.lowReason || '').trim()) return false;
+  if (!it.ruleClarity || !it.audioImpact) return false;
+  if (!extRoleOf(it)) return false;
   return true;
 }
 function isPartial(it) {
@@ -640,7 +678,7 @@ function isPartial(it) {
   if (it.g || it.gConf || it.f || it.fConf) return true;
   if (it.sf.hook !== null || it.sf.caption !== null || it.sf.cut !== null || it.sf.loop !== null) return true;
   if (it.audio.speech || it.audio.tone || it.audio.bgm || it.audio.sfx || it.audio.none) return true;
-  if (it.lowReason || it.memo || it.watchFull || it.noLookup) return true;
+  if (it.lowReason || it.memo || it.ruleClarity || it.audioImpact || it.extLinkRole || it.watchFull || it.noLookup) return true;
   return false;
 }
 function statusLabel(it) { return it.status || ''; }
@@ -739,8 +777,8 @@ function chooseGate(id, v) {
   if (it.gate === v) return;
   it.gate = v;
   it.gateReason = '';
-  if (v === 'Y') { it.dCode = ''; it.dLevel = null; it.dConf = ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; }
-  else { it.dCode = 'D0'; it.dLevel = 0; it.dConf = (v === 'U') ? 'L' : ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; }
+  if (v === 'Y') { it.dCode = ''; it.dLevel = null; it.dConf = ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; it.extLinkRole = ''; }
+  else { it.dCode = 'D0'; it.dLevel = 0; it.dConf = (v === 'U') ? 'L' : ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; it.extLinkRole = '0'; }
   markAudit(it, 'gate');
   commit(id, it);
   render();
@@ -758,6 +796,7 @@ function chooseDLevel(id, opt) {
   var it = readItem(id);
   if (it.dCode === opt.code) return;
   it.dCode = opt.code; it.dLevel = opt.level;
+  if (it.extLinkRole === '0') it.extLinkRole = '';
   markAudit(it, 'dCode');
   commit(id, it);
   render();
@@ -1095,16 +1134,38 @@ function renderCard() {
   html += '<div id="audioList"></div>';
   html += '</div>';
 
-  /* 6. 메모 */
+  /* 6. 판단 점검 (객관식 3문항) + 기타 의견 */
   var needLow = anyLowConf(it);
-  html += '<details class="memo-box"' + (needLow ? ' open' : '') + '>';
-  html += '<summary>6. 메모' + (needLow ? ' <span style="color:var(--red); font-size:12.5px;">(확신 낮음 사유 필수)</span>' : ' <span style="font-weight:600; font-size:12.5px; color:var(--quiet);">(선택)</span>') + '</summary>';
+  var extRole = extRoleOf(it);
+  var extReady = (it.gate === 'Y' && (it.dCode === 'D1' || it.dCode === 'D2' || it.dCode === 'D3'));
+  var checkDone = (it.ruleClarity ? 1 : 0) + (it.audioImpact ? 1 : 0) + (extRole ? 1 : 0);
+  html += '<div class="group">';
+  html += '<div class="group-head"><span class="group-title">6. 판단 점검</span><span class="group-picked" id="checkPicked">' + checkDone + ' / 3 답함</span></div>';
+  html += '<p class="q-sub">심사와 분석을 위해 아래 세 가지를 꼭 골라 주세요. 모두 버튼 선택입니다.</p>';
   if (needLow) {
-    html += '<div class="q-label">어떤 점 때문에 망설였나요? (필수)</div>';
+    html += '<div class="ext-note" style="margin-bottom:12px;">';
+    html += '<div class="label">확신도를 \'긴가민가\'로 고르셨나요? 어떤 점 때문에 망설였나요? (필수)</div>';
     html += '<div class="opt-grid" id="lowReasonGrid"></div>';
+    html += '</div>';
   }
+  html += '<div class="q-label" style="margin-top:6px;">가. 판단 규칙이 분명했나요? (필수)</div>';
+  html += '<div class="opt-grid two" id="ruleClarityGrid"></div>';
+  html += '<div class="q-label">나. 소리가 판단에 얼마나 작용했나요? (필수)</div>';
+  html += '<div class="opt-grid two" id="audioImpactGrid"></div>';
+  html += '<div class="q-label">다. 정책 밖 이야기를 빌려 온 경우, 어떤 역할이었나요? (필수)</div>';
+  if (it.gate === 'N' || it.gate === 'U') {
+    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid" id="extRoleGrid"></div><div class="note-line">이 영상은 빌려 온 이야기가 없는 것으로 판단(D0)되었으므로 \'해당 없음(D0)\'으로 자동 기록됩니다.</div></div>';
+  } else if (extReady) {
+    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid two" id="extRoleGrid"></div><div class="note-line">앞서 고른 의미 깊이(' + esc(it.dCode) + ')에 맞춰, 빌려 온 이야기가 정책 설명에서 맡은 역할 하나를 고르세요.</div></div>';
+  } else {
+    html += '<div class="ext-note" id="extRoleNote"><div class="note-line" style="margin-top:0;">1번에서 빌려 온 이야기의 이어지는 범위(D1~D3)를 먼저 고르면 선택할 수 있습니다. D0이면 \'해당 없음(D0)\'으로 자동 기록됩니다.</div></div>';
+  }
+  html += '</div>';
+
+  html += '<details class="memo-box">';
+  html += '<summary>기타 의견 (선택)</summary>';
   html += '<label class="q-label" for="memoInput">그 밖에 적어 둘 점 (선택)</label>';
-  html += '<textarea id="memoInput" class="field" rows="2" placeholder="애매했거나 궁금한 점을 여기에 적어 주세요">' + esc(it.memo) + '</textarea>';
+  html += '<textarea id="memoInput" class="field" rows="2" placeholder="애매했거나 궁금한 점이 있으면 여기에 적어 주세요 (선택)">' + esc(it.memo) + '</textarea>';
   html += '</details>';
 
   area.innerHTML = html;
@@ -1219,6 +1280,31 @@ function renderCard() {
   if (lowReasonGrid) LOW_REASON_OPTS.forEach(function (o) {
     lowReasonGrid.appendChild(makeOpt({ label: o }, it.lowReason === o, function () { setSimple(v.id, 'lowReason', o); }));
   });
+
+  var ruleClarityGrid = $('ruleClarityGrid');
+  if (ruleClarityGrid) RULE_CLARITY_OPTS.forEach(function (o) {
+    ruleClarityGrid.appendChild(makeOpt({ label: o.label }, it.ruleClarity === o.code, function () { setSimple(v.id, 'ruleClarity', o.code); }));
+  });
+  var audioImpactGrid = $('audioImpactGrid');
+  if (audioImpactGrid) AUDIO_IMPACT_OPTS.forEach(function (o) {
+    audioImpactGrid.appendChild(makeOpt({ label: o.label }, it.audioImpact === o.code, function () { setSimple(v.id, 'audioImpact', o.code); }));
+  });
+  var extRoleGrid = $('extRoleGrid');
+  if (extRoleGrid) {
+    if (it.gate === 'N' || it.gate === 'U') {
+      var noneBtn = document.createElement('button');
+      noneBtn.type = 'button';
+      noneBtn.className = 'opt selected';
+      noneBtn.disabled = true;
+      noneBtn.setAttribute('aria-pressed', 'true');
+      noneBtn.innerHTML = '<div class="opt-head">' + esc(EXT_ROLE_NONE.label) + '</div>';
+      extRoleGrid.appendChild(noneBtn);
+    } else if (extReady) {
+      EXT_ROLE_OPTS.forEach(function (o) {
+        extRoleGrid.appendChild(makeOpt({ label: o.label }, it.extLinkRole === o.code, function () { setSimple(v.id, 'extLinkRole', o.code); }));
+      });
+    }
+  }
 
   /* 텍스트 입력 */
   var bindTextInput = function (id, key) {
@@ -1337,6 +1423,9 @@ function rowValues(v, it, coder, dispOrder) {
     audio_none: bl(it.audio.none),
     lowReason: it.lowReason || '',
     memo: it.memo || '',
+    rule_clarity: ok ? (it.ruleClarity || '') : '',
+    audio_impact: ok ? (it.audioImpact || '') : '',
+    ext_link_role: ok ? (extRoleOf(it) || '') : '',
     t_open: it.tOpen || '',
     t_start: it.tStart || '',
     t_done: it.tDone || '',
@@ -1369,7 +1458,7 @@ function prepareCsvLink() {
     lastCsvUrl = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     var link = $('csvLink');
     link.href = lastCsvUrl;
-    var coder = (readCoder() || '코더');
+    var coder = (readCoder() || '이니셜');
     var namePart = coder.replace(/[\\/:*?"<>|]/g, '_');
     link.download = 'KCA_독립코딩_' + namePart + '_' + ROUND + '차.csv';
   } catch (e) {}
@@ -1398,9 +1487,10 @@ function showTSV() {
 /* ---------- 초기화 ---------- */
 var coderEl = $('coderId');
 if (coderEl) {
-  coderEl.value = readCoder();
+  coderEl.value = normalizeCoder(readCoder());
   coderEl.addEventListener('input', function () {
-    var val = String(coderEl.value || '').trim();
+    var val = normalizeCoder(coderEl.value);
+    if (coderEl.value !== val) coderEl.value = val;
     writeCoder(val);
     ensureOrder();
     reconcileAll();
