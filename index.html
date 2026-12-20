@@ -234,17 +234,19 @@
     <summary>
       <div>
         <div class="intro-title">공공 홍보 영상 분류 응답지</div>
-        <div class="intro-sub">독립 코더 블라인드 평가 · 총 30편</div>
+        <div class="intro-sub">독립 코더 평가 · 연구자의 기존 판정과 제작 관여 정보는 제공하지 않습니다 · 총 30편</div>
       </div>
     </summary>
     <div class="intro-body">
-      <p>이 응답지는 공공 홍보 영상 30편이 어떤 목적과 형식으로 만들어졌는지, 정책 밖의 이야기나 비유를 얼마나 활용하는지 살피기 위한 학술 연구용 설문입니다.</p>
+      <p>학술연구(공공 홍보 영상 분석)를 위해, 30편의 공공 홍보 영상을 보고 유형을 판정해 주시는 일입니다. 정답은 없습니다. 영상만 보고 판단해 주시면 됩니다.</p>
       <ul class="intro-list">
-        <li>정답은 없습니다. 유튜브 게시 제목·설명은 보지 마시고, 영상 속 화면·자막·소리만으로 솔직하게 판단해 주세요.</li>
-        <li>중간에 쉬셔도 같은 기기와 브라우저에서 다시 열면 응답이 그대로 남아 있습니다.</li>
-        <li>응답 내용은 익명으로 처리되어 연구 분석 목적으로만 사용됩니다.</li>
+        <li>유튜브 게시 제목·설명은 보지 마시고, 영상 속 화면·자막·소리만 보고 판단해 주세요.</li>
+        <li>분량은 30편, 총 영상 길이 약 83분(가장 긴 영상 27분)입니다. 응답 시간까지 합치면 약 2시간 예상이며, 한 번에 다 보지 않으시고 며칠에 걸쳐 편하실 때 나눠서 보셔도 됩니다. 중간에 쉬셔도 같은 기기와 브라우저에서 다시 열면 응답이 그대로 남아 있습니다.</li>
+        <li>응답은 이름·연락처 대신 영문 이니셜(가명)로만 구분하며, 이름·연락처 등 개인을 식별할 수 있는 정보는 수집하지 않습니다. 응답 내용은 연구 목적으로만 분석하고 연구 목적 외에는 사용하지 않으며, 연구자만 접근할 수 있도록 접근 권한을 제한하고 연구 종료 후 파기합니다.</li>
+        <li>참여는 자유이며, 원하시지 않으면 하지 않으셔도 됩니다. 언제든 응답을 중단하실 수 있고, 분석 전에 요청하시면 그때까지의 응답을 분석에서 빼 드립니다.</li>
+        <li>문의처: 연구자 김주희 (cinejoo2@naver.com)</li>
       </ul>
-      <p class="intro-thanks">바쁘신 가운데 참여해 주셔서 감사합니다. 영상 한 편 한 편을 끝까지 시청하신 뒤 성실하게 응답해 주시면 연구에 큰 도움이 됩니다.</p>
+      <p class="intro-thanks">영상 한 편 한 편을 끝까지 시청하신 뒤 응답해 주시면 감사하겠습니다. 영상 한 편을 본 뒤 2~3분 안에 응답할 수 있으며, 영상 길이는 편마다 다릅니다.</p>
     </div>
   </details>
 
@@ -252,7 +254,7 @@
     <div class="head-top">
       <div>
         <div class="big-num"><span id="doneCount">0</span><span class="big-unit">/ 30편</span></div>
-        <div class="sub-line">영상 30편에 대한 판단을 적어 주세요. 한 편에 2~3분이면 됩니다.</div>
+        <div class="sub-line">영상 한 편을 본 뒤 2~3분 안에 응답할 수 있습니다. 영상 길이는 편마다 다릅니다.</div>
       </div>
       <div class="head-actions">
         <button class="btn btn-sm" id="guideOpenBtn" type="button">기준</button>
@@ -264,7 +266,7 @@
       <label for="coderId">영문 이니셜</label>
       <input id="coderId" class="field" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="예: KJH · 중복 시 KJH2">
     </div>
-    <div class="sub-line">이름 대신 영문 이니셜을 적어 주세요 (영문·숫자 1~8자, 자동 대문자). 같은 이니셜이 있으면 숫자를 하나 붙입니다 (예: KJH, 같은 이니셜이 있으면 KJH2). 입력한 이니셜은 응답을 구분하는 데만 쓰입니다.</div>
+    <div class="sub-line">이름·연락처는 적지 마시고, 응답 구분용 영문 이니셜만 적어 주세요 (영문·숫자 1~8자, 자동 대문자, 예: KJH · 중복 시 KJH2). 이 값은 응답을 구분하는 데만 쓰이며 외부에 공개하지 않습니다.</div>
   </div>
 
   <div class="card">
@@ -306,9 +308,8 @@
       <li>정책 이름이나 구호를 비튼 말, 정책 체험 장면, AI 아나운서 같은 제작 기술은 '정책 밖의 이야기를 빌려 온 것'이 아닙니다.</li>
       <li>다른 작품·방송 형식·노래·옛이야기·유행어처럼 <b>출처를 댈 수 있는 것</b>을 가져온 경우만 '빌려 왔다'입니다.</li>
       <li>두 가지가 겹쳐 보이면 등장 횟수보다 <b>영상 전체에서 하는 역할</b>로 하나를 고릅니다.</li>
-      <li>확신이 낮은 문항은 '긴가민가하다'를 고르고 그 까닭을 적습니다. 영상 밖의 이야기를 빌려 왔는지 확실하지 않으면 '빌려 오지 않았다' 쪽으로 둡니다.</li>
-      <li>확신이 낮은 문항의 까닭은 '긴가민가하다'를 고르면 아래 선택지에서 고릅니다.</li>
-      <li>문항을 비워 두지 마세요. 맨 끝 '판단 점검' 세 문항(판단 규칙·소리 영향·정책 밖 이야기의 역할)도 빠짐없이 골라 주세요. 다만 '소리' 문항과 '기타 의견'은 선택입니다.</li>
+      <li>확신이 낮은 문항은 '긴가민가하다'를 고르고, 이어서 열리는 선택지에서 그 까닭을 고릅니다. 영상 밖의 이야기를 빌려 왔는지 확실하지 않으면 '빌려 오지 않았다' 쪽으로 둡니다.</li>
+      <li>문항은 빠짐없이 골라 주세요. 맨 끝 '판단 점검' 세 문항(판단 기준의 명확도·소리의 중요도·정책 밖 이야기의 역할)도 함께 골라 주세요. 다만 '소리' 문항, '근거 한 줄'(1번에서 빌려 온 이야기가 있을 때 선택), '기타 의견'은 선택입니다.</li>
     </ul>
     <button class="btn btn-key" id="guideCloseBtn" type="button" style="width:100%;">닫기</button>
   </div>
@@ -345,18 +346,22 @@
 
 <script>
 /* ============================================================
-   KCA 독립 코딩 응답지 v10.1 (2026-12-20)
+   KCA 독립 코딩 응답지 v10.2 (2026-12-20)
    - v10.1: 입력 칸을 '영문 이니셜'로 바꾸고, 끝에 판단 점검 3문항(rule_clarity·audio_impact·ext_link_role) 추가
+   - v10.2: 상단 안내문에 가명·접근 제한·자발성·철회·파기 고지 반영, 화면 내부 코드(D0·D2 등) 표기 삭제,
+            '확인하기 어렵다(U)'를 D0과 분리 기록(d_code='U', d_level='', d_conf='L'),
+            D0·U의 ext_link_role은 결측(''), 판단 점검 3문항 문구 중립화,
+            D1~D3 선택 근거 한 줄(ev_note, 선택 입력) 추가(CSV 49열, 맨 끝)
    - 문항 문구는 전문용어 없이, CSV에는 연구 코드로 매핑
    - 제목·비율·연구자 판정·관여 정보는 HTML에 넣지 않음
    - 회차(ROUND)별 localStorage 키 분리
    ============================================================ */
 const VIDEOS = [{"num": 1, "id": "N01", "url": "https://youtu.be/Yqu5y7zetuA", "len": 38}, {"num": 2, "id": "N02", "url": "https://www.youtube.com/shorts/NXQcB7ofVHU?feature=share", "len": 30}, {"num": 3, "id": "N03", "url": "https://youtu.be/8QNaKsKfo3I", "len": 134}, {"num": 4, "id": "N04", "url": "https://youtu.be/oEw61Lcq3fk", "len": 211}, {"num": 5, "id": "N05", "url": "https://www.youtube.com/shorts/WgBKnoxwHbE?feature=share", "len": 82}, {"num": 6, "id": "N06", "url": "https://youtu.be/Wz48ZIHrBYs", "len": 90}, {"num": 7, "id": "N07", "url": "https://youtu.be/Lflp5BtZFzA", "len": 119}, {"num": 8, "id": "N08", "url": "https://www.youtube.com/watch?v=4KuyjyadcpQ", "len": 71}, {"num": 9, "id": "N09", "url": "https://youtu.be/O12gtE2gaSo", "len": 61}, {"num": 10, "id": "N10", "url": "https://youtu.be/EP4gELniwyI", "len": 118}, {"num": 11, "id": "N11", "url": "https://youtu.be/UDqFzJQMND0", "len": 59}, {"num": 12, "id": "N12", "url": "https://youtu.be/KBzMs2RK24g", "len": 53}, {"num": 13, "id": "N13", "url": "https://youtu.be/AVfCdFcuS40", "len": 81}, {"num": 14, "id": "N14", "url": "https://youtu.be/dnfF4YJH5eo", "len": 30}, {"num": 15, "id": "N15", "url": "https://youtu.be/rN1tqD8TNDI", "len": 100}, {"num": 16, "id": "N16", "url": "https://youtu.be/RWuwRJRIXe8", "len": 523}, {"num": 17, "id": "N17", "url": "https://youtu.be/wbolFGK-vfc", "len": 129}, {"num": 18, "id": "N18", "url": "https://youtu.be/Vb5KdgUIXfo", "len": 56}, {"num": 19, "id": "N19", "url": "https://www.youtube.com/shorts/l624eBpL0uo?feature=share", "len": 147}, {"num": 20, "id": "N20", "url": "https://youtu.be/QEQDMQprjdQ", "len": 121}, {"num": 21, "id": "N21", "url": "https://youtu.be/fyZpX4IpPkE", "len": 25}, {"num": 22, "id": "N22", "url": "https://youtu.be/SGMPDNjhhHo", "len": 1612}, {"num": 23, "id": "N23", "url": "https://youtu.be/k5DKGpOHF8I", "len": 30}, {"num": 24, "id": "N24", "url": "https://www.youtube.com/watch?v=denY4_vZVt4", "len": 154}, {"num": 25, "id": "N25", "url": "https://youtu.be/z5MsL5biUlg", "len": 136}, {"num": 26, "id": "N26", "url": "https://www.youtube.com/watch?v=m0r5Mi5g_Is", "len": 68}, {"num": 27, "id": "N27", "url": "https://youtu.be/o5O3bMgT0Pw", "len": 532}, {"num": 28, "id": "N28", "url": "https://youtu.be/JS0JTxOSxWU", "len": 45}, {"num": 29, "id": "N29", "url": "https://youtu.be/NSWHqWXfn0U", "len": 61}, {"num": 30, "id": "N30", "url": "https://youtu.be/cJD34QZr-dM", "len": 82}];
 
-const FORM_VERSION = 'v10.1';
+const FORM_VERSION = 'v10.2';
 const CODEBOOK_VERSION = 'v9';
 const ROUND = 1;
-const KEY = 'kca_v10_r' + ROUND + '_';
+const KEY = 'kca_v102_r' + ROUND + '_';
 const STORE_CODER = KEY + 'coder';
 const STORE_ORDER = KEY + 'order';
 const ITEM_PREFIX = KEY + 'item_';
@@ -377,7 +382,7 @@ const F_OPTS = [
   { code: 'F1', label: '뉴스 보도', desc: '앵커나 기자가 소식을 전한다' },
   { code: 'F2', label: '현장 취재', desc: '현장 화면과 인터뷰로 풀어 간다' },
   { code: 'F3', label: '설명 영상', desc: '진행자 말·자막·그래픽으로 차근차근 설명한다', hint: "세로 영상이라도 설명이 중심이면 여기" },
-  { code: 'F4', label: '쇼츠식 영상', desc: '첫 장면으로 붙잡고, 큰 자막을 띄우고, 화면을 빠르게 넘기며 몰아간다', hint: "위 편집 특징 4개 중 3개 이상이 '예'이고 그 방식이 영상을 이끌 때. 세로 비율만으로 고르지 않습니다." },
+  { code: 'F4', label: '쇼츠식 영상', desc: '첫 장면으로 붙잡고, 큰 자막을 띄우고, 화면을 빠르게 넘기며 몰아간다', hint: "첫 장면으로 붙잡고 큰 자막·빠른 전환으로 몰아가는 숏폼 플랫폼 문법이 처음부터 끝까지 영상을 이끌 때. 세로 비율이나 길이만으로 고르지 않습니다." },
   { code: 'F5', label: '짧은 광고', desc: '혜택·구호·마무리 장면을 짧게 압축했다', hint: "상황극·노래·상징 없이 혜택과 구호만 압축하면 여기 (길이는 참고)" },
   { code: 'F6', label: '사람 이야기', desc: '실제 인물의 경험이나 사건을 따라간다' },
   { code: 'F7', label: '캠페인 광고', desc: '상황극·노래·상징 장면·반복 구호가 이야기를 끌고 간다', hint: '상황극·노래·상징 장면이 이야기를 끌고 가면 길이와 상관없이 여기' }
@@ -403,9 +408,9 @@ const D_U_REASONS = [
 ];
 
 const D_LEVEL_OPTS = [
-  { code: 'D1', level: 1, label: '일부 문구나 짧은 장면에만 나타난다' },
-  { code: 'D2', level: 2, label: '영상의 한 구간에서 이야기나 의미 전달을 이끈다' },
-  { code: 'D3', level: 3, label: '영상 전체의 이야기와 정책 설명을 하나의 비유·이야기로 잇는다' }
+  { code: 'D1', level: 1, short: '일부 장면에만', label: '일부 문구나 짧은 장면에만 나타난다' },
+  { code: 'D2', level: 2, short: '한 구간에서 이끎', label: '영상의 한 구간에서 이야기나 의미 전달을 이끈다' },
+  { code: 'D3', level: 3, short: '영상 전체를 이음', label: '영상 전체의 이야기와 정책 설명을 하나의 비유·이야기로 잇는다' }
 ];
 
 const SRC_OPTS = [
@@ -444,8 +449,8 @@ const POS_OPTS = ['오프닝', '중간', '마무리'];
 const EV_WHEN_OPTS = ['도입(첫 3초)', '초반', '중반', '후반', '마무리', '영상 전체'];
 
 const EV_HOW_OPTS = [
-  { label: '정책을 대신한다', desc: '그 이야기로 정책을 설명한다' },
-  { label: '정책에 빗댄다', desc: '다른 상황에 비유해 정책을 이해시킨다' },
+  { label: '정책을 대신한다', desc: '빌려온 이야기가 정책 내용을 그대로 대체한다' },
+  { label: '정책에 빗댄다', desc: '다른 상황·대상에 비유해 정책 원리를 설명한다' },
   { label: '인용한다', desc: '대사·자막·장면을 그대로 가져와 쓴다' },
   { label: '분위기만 얹는다', desc: '상징·음악·영상미로 감정만 더한다' },
   { label: '잘 모르겠다', desc: '' }
@@ -460,24 +465,24 @@ const LOW_REASON_OPTS = [
 ];
 
 const RULE_CLARITY_OPTS = [
-  { code: '1', label: '매우 분명함' },
-  { code: '2', label: '대체로 분명함' },
-  { code: '3', label: '조금 애매함' },
-  { code: '4', label: '판단하기 어려움' }
+  { code: '1', label: '매우 명확함' },
+  { code: '2', label: '대체로 명확함' },
+  { code: '3', label: '다소 애매함' },
+  { code: '4', label: '매우 애매함' }
 ];
 
 const AUDIO_IMPACT_OPTS = [
-  { code: '1', label: '거의 영향 없음' },
-  { code: '2', label: '분위기를 보조함' },
-  { code: '3', label: '소리 때문에 판단이 달라짐' }
+  { code: '1', label: '거의 중요하지 않음' },
+  { code: '2', label: '어느 정도 중요함' },
+  { code: '3', label: '판단을 좌우함' }
 ];
 
 const EXT_ROLE_OPTS = [
   { code: '1', label: '단순 분위기·재미용' },
   { code: '2', label: '부분적으로 연결됨' },
-  { code: '3', label: '정책 이해의 핵심 틀' }
+  { code: '3', label: '정책을 이해하는 중심 비유' }
 ];
-const EXT_ROLE_NONE = { code: '0', label: '해당 없음(D0)' };
+const EXT_ROLE_NONE = { code: '0', label: '해당 없음' };
 
 const CSV_COLS = [
   ['coder_id', '응답자 이니셜'],
@@ -495,8 +500,8 @@ const CSV_COLS = [
   ['d_gate', '외부 의미 관문(Y/N/U)'],
   ['d_gate_binary', '외부 의미 있음(1/0)'],
   ['d_gate_reason', '관문 사유(N1~N4/U1~U3)'],
-  ['d_code', '의미 깊이(D0~D3)'],
-  ['d_level', '의미 깊이 숫자(0~3)'],
+  ['d_code', '외부 의미 깊이(D0~D3, U=확인 어려움)'],
+  ['d_level', '의미 깊이 숫자(0~3, U는 빈칸)'],
   ['d_conf', 'D 확신도(H/M/L)'],
   ['d_source_type', '원천 유형(S1~S9)'],
   ['evWhen', '근거 시점'],
@@ -521,13 +526,14 @@ const CSV_COLS = [
   ['memo', '기타 의견'],
   ['rule_clarity', '판단 규칙 분명도(1~4)'],
   ['audio_impact', '소리 영향(1~3)'],
-  ['ext_link_role', '정책 밖 이야기 역할(0~3)'],
+  ['ext_link_role', '정책 밖 이야기 역할(1~3, D1~D3만)'],
   ['t_open', '영상 열기 시각'],
   ['t_start', '첫 응답 시각'],
   ['t_done', '완료 시각'],
   ['work_sec', '소요 시간(초)'],
   ['revise_cnt', '수정 횟수'],
-  ['audit_json', '문항별 기록(JSON)']
+  ['audit_json', '문항별 기록(JSON)'],
+  ['ev_note', '판정 근거 한 줄(선택)']
 ];
 
 /* ---------- 상태 ---------- */
@@ -550,7 +556,7 @@ function nowIso() {
 
 function blankItem() {
   return {
-    gate: '', gateReason: '', dCode: '', dLevel: null, dConf: '', srcType: '', evWhen: '', evSec: '', evHow: '', dPos: [],
+    gate: '', gateReason: '', dCode: '', dLevel: null, dConf: '', srcType: '', evWhen: '', evSec: '', evHow: '', evNote: '', dPos: [],
     g: '', gConf: '', f: '', fConf: '',
     sf: { hook: null, caption: null, cut: null, loop: null },
     audio: { speech: false, tone: false, bgm: false, sfx: false, none: false },
@@ -571,7 +577,9 @@ function mergeItem(o) {
   if (!b.audio || typeof b.audio !== 'object') b.audio = { speech: false, tone: false, bgm: false, sfx: false, none: false };
   if (!Array.isArray(b.dPos)) b.dPos = [];
   if (!b.audit || typeof b.audit !== 'object') b.audit = {};
-  if (b.gate === 'N' || b.gate === 'U') b.extLinkRole = '0';
+  if (b.gate === 'N') { b.dCode = 'D0'; b.dLevel = 0; b.extLinkRole = ''; }
+  else if (b.gate === 'U') { b.dCode = 'U'; b.dLevel = null; b.dConf = 'L'; b.extLinkRole = ''; }
+  /* v10.1 저장분 호환: N/U의 ext_link_role은 '0'이 아니라 결측(''), U는 d_code='U'·d_level=''로 D0과 분리 */
   /* 이전 버전의 자유 서술 필드(evTime·evText·lowNote)는 임의 변환하지 않고 저장소에 그대로 둔 채 무시한다 */
   ['evTime', 'evText', 'lowNote'].forEach(function (k) {
     if (Object.prototype.hasOwnProperty.call(o, k) && o[k] !== undefined) b[k] = o[k];
@@ -645,7 +653,6 @@ function currentVideo() { return VIDEO_BY_ID[ORDER[currentPos]]; }
 /* ---------- 완료 판정 ---------- */
 function anyLowConf(it) { return it.dConf === 'L' || it.gConf === 'L' || it.fConf === 'L'; }
 function extRoleOf(it) {
-  if (it.gate === 'N' || it.gate === 'U') return '0';
   if (it.gate === 'Y' && (it.dCode === 'D1' || it.dCode === 'D2' || it.dCode === 'D3')) return it.extLinkRole || '';
   return '';
 }
@@ -669,12 +676,13 @@ function isComplete(it, coder) {
   if (!it.f || !it.fConf) return false;
   if (anyLowConf(it) && !String(it.lowReason || '').trim()) return false;
   if (!it.ruleClarity || !it.audioImpact) return false;
-  if (!extRoleOf(it)) return false;
+  /* 6-다(ext_link_role)는 D1~D3일 때만 필수. N/U는 해당 없음으로 결측 처리(D0·U를 자동 0으로 채우지 않음) */
+  if (it.gate === 'Y' && !extRoleOf(it)) return false;
   return true;
 }
 function isPartial(it) {
   if (it.status) return true;
-  if (it.gate || it.gateReason || it.dCode || it.dConf || it.srcType || it.evWhen || it.evSec || it.evHow || (it.dPos && it.dPos.length)) return true;
+  if (it.gate || it.gateReason || it.dCode || it.dConf || it.srcType || it.evWhen || it.evSec || it.evHow || it.evNote || (it.dPos && it.dPos.length)) return true;
   if (it.g || it.gConf || it.f || it.fConf) return true;
   if (it.sf.hook !== null || it.sf.caption !== null || it.sf.cut !== null || it.sf.loop !== null) return true;
   if (it.audio.speech || it.audio.tone || it.audio.bgm || it.audio.sfx || it.audio.none) return true;
@@ -777,8 +785,10 @@ function chooseGate(id, v) {
   if (it.gate === v) return;
   it.gate = v;
   it.gateReason = '';
-  if (v === 'Y') { it.dCode = ''; it.dLevel = null; it.dConf = ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; it.extLinkRole = ''; }
-  else { it.dCode = 'D0'; it.dLevel = 0; it.dConf = (v === 'U') ? 'L' : ''; it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.dPos = []; it.extLinkRole = '0'; }
+  it.srcType = ''; it.evWhen = ''; it.evSec = ''; it.evHow = ''; it.evNote = ''; it.dPos = []; it.extLinkRole = '';
+  if (v === 'Y') { it.dCode = ''; it.dLevel = null; it.dConf = ''; }
+  else if (v === 'N') { it.dCode = 'D0'; it.dLevel = 0; it.dConf = ''; }
+  else { it.dCode = 'U'; it.dLevel = null; it.dConf = 'L'; } /* U: D0과 분리 기록(d_code='U', d_level='', d_conf='L') */
   markAudit(it, 'gate');
   commit(id, it);
   render();
@@ -796,7 +806,6 @@ function chooseDLevel(id, opt) {
   var it = readItem(id);
   if (it.dCode === opt.code) return;
   it.dCode = opt.code; it.dLevel = opt.level;
-  if (it.extLinkRole === '0') it.extLinkRole = '';
   markAudit(it, 'dCode');
   commit(id, it);
   render();
@@ -1009,12 +1018,20 @@ function renderChips() {
   });
 }
 
+function labelFrom(opts, code) {
+  for (var i = 0; i < opts.length; i++) { if (opts[i].code === code) return opts[i].label; }
+  return '';
+}
+function dLevelShort(code) {
+  for (var i = 0; i < D_LEVEL_OPTS.length; i++) { if (D_LEVEL_OPTS[i].code === code) return D_LEVEL_OPTS[i].short; }
+  return '';
+}
 function pickedText(it) {
   if (it.status === 'NOPLAY') return '재생 불가';
   if (it.status === 'UNCODABLE') return '판정 불가';
-  if (it.gate === 'Y') return it.dCode || '있다';
-  if (it.gate === 'N') return '없다 (D0)';
-  if (it.gate === 'U') return '어렵다 (D0)';
+  if (it.gate === 'Y') return dLevelShort(it.dCode) || '있다';
+  if (it.gate === 'N') return '없다';
+  if (it.gate === 'U') return '확인하기 어렵다';
   return '선택 안 함';
 }
 function confText(v) { if (v === 'H') return '확실하다'; if (v === 'M') return '대체로 그렇다'; if (v === 'L') return '긴가민가'; return '선택 안 함'; }
@@ -1085,26 +1102,29 @@ function renderCard() {
     html += '<div class="opt-grid" id="srcGrid"></div>';
     html += '<div class="label" style="margin-top:16px;">영상에서 언제 나오나요? (필수)</div>';
     html += '<div class="pick-row" id="evWhenGrid"></div>';
+    html += '<div class="note-line">초반=첫 1/3, 중반=1/3~2/3 구간, 후반=마지막 1/3, 마무리=마지막 10초를 뜻합니다.</div>';
     if (it.evWhen === '영상 전체') {
       html += '<div class="note-line">영상 전체에 걸쳐 나옵니다. 시작 초는 적지 않습니다.</div>';
     } else {
-      html += '<label class="q-label" for="evSecInput">몇 초쯤 시작하나요? 숫자만 적어 주세요. (필수)</label>';
+      html += '<label class="q-label" for="evSecInput">몇 초에 시작하나요? 영상에 표시된 시간(초)을 숫자로 적어 주세요. (필수)</label>';
       html += '<input id="evSecInput" class="field" type="text" inputmode="numeric" autocomplete="off" value="' + esc(it.evSec) + '" placeholder="예: 5">';
       html += '<div class="note-line">시작하는 초만 숫자로 적습니다. (단위: 초)</div>';
     }
     html += '<div class="label" style="margin-top:16px;">빌려 온 이야기가 정책과 어떻게 이어지나요? (필수)</div>';
     html += '<div class="opt-grid" id="evHowGrid"></div>';
+    html += '<label class="q-label" for="evNoteInput" style="margin-top:16px;">선택 사항: 근거가 된 장면·자막·소리를 한 줄로 적어 주세요</label>';
+    html += '<input id="evNoteInput" class="field" type="text" autocomplete="off" maxlength="200" value="' + esc(it.evNote) + '" placeholder="비워 두셔도 됩니다">';
     html += '<div class="q-label">나온 위치 (선택, 여러 개 가능)</div><div class="chip-row" id="posRow"></div>';
     html += '</div>';
   }
 
   html += '<div class="conf-block"><div class="conf-title">이 판단에 얼마나 확신하나요? (필수)</div><div class="conf-row" id="dConfRow"></div>';
-  if (it.gate === 'U') html += '<div class="note-line">구별하기 어렵다고 골랐으므로 \'긴가민가하다\'로 자동 기록됩니다.</div>';
+  if (it.gate === 'U') html += '<div class="note-line">구별하기 어렵다고 골라 주셨습니다. 이 응답은 \'불확실\'로 따로 기록됩니다.</div>';
   html += '</div></div>';
 
   /* 2. G */
   html += '<div class="group">';
-  html += '<div class="group-head"><span class="group-title">2. 영상의 목적</span><span class="group-picked">' + esc(it.g || '선택 안 함') + '</span></div>';
+  html += '<div class="group-head"><span class="group-title">2. 영상의 목적</span><span class="group-picked">' + esc(labelFrom(G_OPTS, it.g) || '선택 안 함') + '</span></div>';
   html += '<p class="q">이 영상은 보는 사람에게 결국 가장 무엇을 바라는 것 같나요?</p>';
   html += '<p class="q-sub">영상 전체에서 반복되거나 마지막에 강조되는 것 하나를 고르세요.</p>';
   html += '<div class="opt-grid" id="gGrid"></div>';
@@ -1120,7 +1140,7 @@ function renderCard() {
 
   /* 4. F */
   html += '<div class="group">';
-  html += '<div class="group-head"><span class="group-title">4. 영상의 표현 방식</span><span class="group-picked">' + esc(it.f || '선택 안 함') + '</span></div>';
+  html += '<div class="group-head"><span class="group-title">4. 영상의 표현 방식</span><span class="group-picked">' + esc(labelFrom(F_OPTS, it.f) || '선택 안 함') + '</span></div>';
   html += '<p class="q">이 영상은 주로 어떤 방식으로 이야기를 끌고 가나요?</p>';
   html += '<p class="q-sub">화면 비율이나 길이가 아니라 처음부터 끝까지 영상을 이끄는 방식으로 고르세요.</p>';
   html += '<div class="opt-grid" id="fGrid"></div>';
@@ -1138,27 +1158,29 @@ function renderCard() {
   var needLow = anyLowConf(it);
   var extRole = extRoleOf(it);
   var extReady = (it.gate === 'Y' && (it.dCode === 'D1' || it.dCode === 'D2' || it.dCode === 'D3'));
-  var checkDone = (it.ruleClarity ? 1 : 0) + (it.audioImpact ? 1 : 0) + (extRole ? 1 : 0);
+  var extNa = (it.gate === 'N' || it.gate === 'U');
+  var extSatisfied = extNa || !!extRole;
+  var checkDone = (it.ruleClarity ? 1 : 0) + (it.audioImpact ? 1 : 0) + (extSatisfied ? 1 : 0);
   html += '<div class="group">';
   html += '<div class="group-head"><span class="group-title">6. 판단 점검</span><span class="group-picked" id="checkPicked">' + checkDone + ' / 3 답함</span></div>';
-  html += '<p class="q-sub">심사와 분석을 위해 아래 세 가지를 꼭 골라 주세요. 모두 버튼 선택입니다.</p>';
+  html += '<p class="q-sub">응답을 마치며, 방금 하신 판단 과정을 돌아보는 문항입니다. 모두 버튼 선택입니다. 이 세 문항은 응답 품질을 점검하는 참고 자료로만 쓰입니다.</p>';
   if (needLow) {
     html += '<div class="ext-note" style="margin-bottom:12px;">';
     html += '<div class="label">확신도를 \'긴가민가\'로 고르셨나요? 어떤 점 때문에 망설였나요? (필수)</div>';
     html += '<div class="opt-grid" id="lowReasonGrid"></div>';
     html += '</div>';
   }
-  html += '<div class="q-label" style="margin-top:6px;">가. 판단 규칙이 분명했나요? (필수)</div>';
+  html += '<div class="q-label" style="margin-top:6px;">가. 이 영상의 판단 기준이 얼마나 명확했나요? (필수)</div>';
   html += '<div class="opt-grid two" id="ruleClarityGrid"></div>';
-  html += '<div class="q-label">나. 소리가 판단에 얼마나 작용했나요? (필수)</div>';
+  html += '<div class="q-label">나. 이 영상을 판단할 때 소리(대사·음악·효과음)가 얼마나 중요했나요? (필수)</div>';
   html += '<div class="opt-grid two" id="audioImpactGrid"></div>';
-  html += '<div class="q-label">다. 정책 밖 이야기를 빌려 온 경우, 어떤 역할이었나요? (필수)</div>';
-  if (it.gate === 'N' || it.gate === 'U') {
-    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid" id="extRoleGrid"></div><div class="note-line">이 영상은 빌려 온 이야기가 없는 것으로 판단(D0)되었으므로 \'해당 없음(D0)\'으로 자동 기록됩니다.</div></div>';
+  html += '<div class="q-label">다. 정책 밖 이야기를 빌려 온 경우, 어떤 역할이었나요?' + (extReady ? ' (필수)' : '') + '</div>';
+  if (extNa) {
+    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid" id="extRoleGrid"></div><div class="note-line">' + (it.gate === 'N' ? "1번에서 빌려 온 이야기가 없다고 고르셨으므로 '해당 없음'으로 기록됩니다." : "1번에서 '확인하기 어렵다'를 고르셨으므로 '해당 없음'으로 기록됩니다.") + '</div></div>';
   } else if (extReady) {
-    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid two" id="extRoleGrid"></div><div class="note-line">앞서 고른 의미 깊이(' + esc(it.dCode) + ')에 맞춰, 빌려 온 이야기가 정책 설명에서 맡은 역할 하나를 고르세요.</div></div>';
+    html += '<div class="ext-note" id="extRoleNote"><div class="opt-grid two" id="extRoleGrid"></div><div class="note-line">앞서 고른 이어지는 범위에 맞춰, 빌려 온 이야기가 정책 설명에서 맡은 역할을 하나 고르세요.</div></div>';
   } else {
-    html += '<div class="ext-note" id="extRoleNote"><div class="note-line" style="margin-top:0;">1번에서 빌려 온 이야기의 이어지는 범위(D1~D3)를 먼저 고르면 선택할 수 있습니다. D0이면 \'해당 없음(D0)\'으로 자동 기록됩니다.</div></div>';
+    html += '<div class="ext-note" id="extRoleNote"><div class="note-line" style="margin-top:0;">1번에서 빌려 온 이야기가 어디까지 이어지는지 먼저 고르면 선택할 수 있습니다. 빌려 온 이야기가 없으면 \'해당 없음\'으로 기록됩니다.</div></div>';
   }
   html += '</div>';
 
@@ -1312,6 +1334,7 @@ function renderCard() {
     if (!el) return;
     el.addEventListener('input', function () { setText(v.id, key, el.value); });
   };
+  bindTextInput('evNoteInput', 'evNote');
   bindTextInput('memoInput', 'memo');
 }
 
@@ -1431,7 +1454,8 @@ function rowValues(v, it, coder, dispOrder) {
     t_done: it.tDone || '',
     work_sec: workSec,
     revise_cnt: it.revise || 0,
-    audit_json: auditOut
+    audit_json: auditOut,
+    ev_note: ok ? (it.evNote || '') : ''
   };
   return CSV_COLS.map(function (c) { return map[c[0]]; });
 }
